@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Sistemas Digitais - Sistema de Controle de Acesso</title>
+    <meta name="description" content="Documentação completa do projeto de Sistemas Digitais desenvolvido por estudantes de Ciência da Computação">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="public/icon.svg" type="image/svg+xml">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="public/placeholder-logo.svg" alt="Logo">
+                <span>Sistemas Digitais</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#descricao" class="nav-link">Descrição</a></li>
+                <li><a href="#esquema" class="nav-link">Esquema</a></li>
+                <li><a href="#autores" class="nav-link">Autores</a></li>
+                <li><a href="#componentes" class="nav-link">Componentes</a></li>
+                <li><a href="#passo-a-passo" class="nav-link">Tutorial</a></li>
+                <li><a href="#codigo" class="nav-link">Código</a></li>
+                <li><a href="#video" class="nav-link">Vídeo</a></li>
+                <li><a href="#licoes" class="nav-link">Lições</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sistema de Controle de Acesso com Arduino</h1>
+                <p class="hero-description">
+                    Projeto desenvolvido para a disciplina de Sistemas Digitais, 
+                    implementando um sistema completo de controle de acesso utilizando RFID, 
+                    teclado matricial e display LCD.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#descricao" class="btn btn-primary">Explorar Projeto</a>
+                    <a href="#codigo" class="btn btn-secondary">Ver Código</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descrição do Projeto -->
+    <section id="descricao" class="section">
+        <div class="container">
+            <h2 class="section-title">Descrição do Projeto</h2>
+            
+            <div class="description-grid">
+                <div class="description-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Motivação</h3>
+                    <p>
+                        A segurança em ambientes residenciais e comerciais é uma preocupação crescente. 
+                        Este projeto surge da necessidade de criar sistemas de controle de acesso 
+                        acessíveis, utilizando tecnologias de baixo custo e fácil implementação. 
+                        Através do Arduino e componentes eletrônicos simples, podemos desenvolver 
+                        soluções que anteriormente eram exclusivas de sistemas corporativos caros.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Objetivo</h3>
+                    <p>
+                        Desenvolver um sistema de controle de acesso inteligente utilizando Arduino, 
+                        capaz de autenticar usuários através de cartões RFID e senha numérica. 
+                        O sistema deve fornecer feedback visual através de display LCD e LEDs, 
+                        além de controlar uma fechadura eletrônica (servo motor) para liberação 
+                        de acesso autorizado.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <div class="card-icon">💡</div>
+                    <h3>Contextualização</h3>
+                    <p>
+                        O projeto integra conceitos de sistemas digitais, programação embarcada e 
+                        eletrônica. Aplicável em diversos contextos como controle de acesso residencial, 
+                        sistemas de segurança para pequenos negócios, laboratórios acadêmicos e 
+                        ambientes que requerem dupla autenticação. Demonstra a aplicação prática 
+                        de microcontroladores na solução de problemas reais.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Esquema Conceitual -->
+    <section id="esquema" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Esquema Conceitual</h2>
+            <div class="scheme-container">
+                <img src="public/conceptual-diagram-of-arduino-access-control-syste.jpg" 
+                     alt="Diagrama conceitual do sistema de controle de acesso" 
+                     class="scheme-image">
+                <p class="scheme-description">
+                    O diagrama acima ilustra a arquitetura do sistema, mostrando a interconexão 
+                    entre o Arduino Uno (microcontrolador central), o módulo RFID RC522 para 
+                    leitura de cartões, teclado matricial 4x4 para entrada de senha, display 
+                    LCD 16x2 para interface com usuário, LEDs indicadores de status e servo 
+                    motor para acionamento da fechadura.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Palavras-chave -->
+    <section id="keywords" class="section">
+        <div class="container">
+            <h2 class="section-title">Palavras-chave</h2>
+            <div class="keywords-container">
+                <span class="keyword">Arduino</span>
+                <span class="keyword">RFID</span>
+                <span class="keyword">Controle de Acesso</span>
+                <span class="keyword">Sistemas Embarcados</span>
+                <span class="keyword">IoT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autores -->
+    <section id="autores" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Autores</h2>
+            <div class="authors-grid">
+                <div class="author-card">
+                    <img src="public/placeholder-user.jpg" alt="Autor 1" class="author-image">
+                    <h3 class="author-name">João Silva</h3>
+                    <p class="author-role">Desenvolvedor Principal</p>
+                    <div class="author-links">
+                        <a href="https://github.com/joaosilva" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/joaosilva" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <img src="public/placeholder-user.jpg" alt="Autor 2" class="author-image">
+                    <h3 class="author-name">Maria Santos</h3>
+                    <p class="author-role">Hardware & Documentação</p>
+                    <div class="author-links">
+                        <a href="https://github.com/mariasantos" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/mariasantos" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <img src="public/placeholder-user.jpg" alt="Autor 3" class="author-image">
+                    <h3 class="author-name">Pedro Costa</h3>
+                    <p class="author-role">Testes & Integração</p>
+                    <div class="author-links">
+                        <a href="https://github.com/pedrocosta" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/pedrocosta" target="_blank" class="author-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Componentes -->
+    <section id="componentes" class="section">
+        <div class="container">
+            <h2 class="section-title">Componentes e Suprimentos</h2>
+            <div class="table-responsive">
+                <table class="components-table">
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Quantidade</th>
+                            <th>Código de Referência</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Arduino Uno R3</strong></td>
+                            <td>1</td>
+                            <td>A000066</td>
+                            <td>Microcontrolador baseado no ATmega328P com 14 pinos digitais de I/O e 6 entradas analógicas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo RFID RC522</strong></td>
+                            <td>1</td>
+                            <td>RC522</td>
+                            <td>Leitor RFID operando em 13.56MHz com interface SPI, alcance de leitura de 3-5cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cartões RFID</strong></td>
+                            <td>3</td>
+                            <td>MIFARE-001</td>
+                            <td>Cartões compatíveis com MIFARE 1K, frequência 13.56MHz</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teclado Matricial 4x4</strong></td>
+                            <td>1</td>
+                            <td>KP-4X4</td>
+                            <td>Teclado de membrana com 16 teclas (0-9, A-D, *, #) e 8 pinos de conexão</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Display LCD 16x2</strong></td>
+                            <td>1</td>
+                            <td>LCD1602-I2C</td>
+                            <td>Display alfanumérico com interface I2C, backlight azul, 16 colunas x 2 linhas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servo Motor SG90</strong></td>
+                            <td>1</td>
+                            <td>SG90</td>
+                            <td>Micro servo com torque de 1.8kg/cm, ângulo de rotação 180°, operação em 5V</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LED Verde</strong></td>
+                            <td>1</td>
+                            <td>LED-5MM-GREEN</td>
+                            <td>LED de 5mm, tensão direta 2.0-2.2V, corrente 20mA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LED Vermelho</strong></td>
+                            <td>1</td>
+                            <td>LED-5MM-RED</td>
+                            <td>LED de 5mm, tensão direta 1.8-2.0V, corrente 20mA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buzzer Ativo</strong></td>
+                            <td>1</td>
+                            <td>BUZZER-5V</td>
+                            <td>Buzzer piezoelétrico ativo, frequência 2048Hz, operação em 5V</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resistores 220Ω</strong></td>
+                            <td>2</td>
+                            <td>RES-220-1/4W</td>
+                            <td>Resistor de 1/4W, tolerância ±5%, para limitação de corrente dos LEDs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Protoboard 830 pontos</strong></td>
+                            <td>1</td>
+                            <td>BREAD-830</td>
+                            <td>Protoboard com 830 pontos de conexão, dimensões 165x55mm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jumpers Macho-Macho</strong></td>
+                            <td>20</td>
+                            <td>JUMP-MM-20CM</td>
+                            <td>Cabos jumper de 20cm para conexões na protoboard</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fonte 9V 1A</strong></td>
+                            <td>1</td>
+                            <td>PWR-9V-1A</td>
+                            <td>Fonte de alimentação AC/DC com plug P4 para Arduino</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software -->
+    <section id="software" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Aplicativos e Plataformas</h2>
+            <div class="software-grid">
+                <div class="software-card">
+                    <div class="software-icon">💻</div>
+                    <h3>Arduino IDE</h3>
+                    <span class="software-version">Versão 2.3.2</span>
+                    <p>Ambiente de desenvolvimento integrado para programação do Arduino</p>
+                </div>
+                <div class="software-card">
+                    <div class="software-icon">📚</div>
+                    <h3>MFRC522 Library</h3>
+                    <span class="software-version">Versão 1.4.11</span>
+                    <p>Biblioteca para comunicação com o módulo RFID RC522</p>
+                </div>
+                <div class="software-card">
+                    <div class="software-icon">🎹</div>
+                    <h3>Keypad Library</h3>
+                    <span class="software-version">Versão 3.1.1</span>
+                    <p>Biblioteca para leitura do teclado matricial</p>
+                </div>
+                <div class="software-card">
+                    <div class="software-icon">📺</div>
+                    <h3>LiquidCrystal I2C</h3>
+                    <span class="software-version">Versão 1.1.2</span>
+                    <p>Biblioteca para controle do display LCD via I2C</p>
+                </div>
+                <div class="software-card">
+                    <div class="software-icon">🔧</div>
+                    <h3>Servo Library</h3>
+                    <span class="software-version">Versão 1.2.1</span>
+                    <p>Biblioteca nativa do Arduino para controle de servo motores</p>
+                </div>
+                <div class="software-card">
+                    <div class="software-icon">🔌</div>
+                    <h3>Fritzing</h3>
+                    <span class="software-version">Versão 1.0.1</span>
+                    <p>Software para criação de esquemas eletrônicos e diagramas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Passo a Passo -->
+    <section id="passo-a-passo" class="section">
+        <div class="container">
+            <h2 class="section-title">Passo a Passo da Montagem</h2>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Anterior">‹</button>
+                <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Próximo">›</button>
+                
+                <div class="carousel-track-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Step 1 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 1</div>
+                                <img src="public/electronics-components-organized-on-workbench.jpg" alt="Passo 1" class="step-image">
+                                <h3>Preparação dos Componentes</h3>
+                                <p>
+                                    Organize todos os componentes em uma superfície limpa e estável. 
+                                    Verifique se possui todos os itens listados na seção de componentes. 
+                                    Separe o Arduino Uno, protoboard, módulo RFID, display LCD, teclado 
+                                    matricial, servo motor, LEDs, buzzer e todos os jumpers necessários.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 2</div>
+                                <img src="public/arduino-uno-connected-to-breadboard.jpg" alt="Passo 2" class="step-image">
+                                <h3>Conexão do Arduino à Protoboard</h3>
+                                <p>
+                                    Posicione o Arduino Uno próximo à protoboard. Conecte o pino 5V do 
+                                    Arduino à linha positiva (vermelha) da protoboard e o pino GND à linha 
+                                    negativa (azul). Essas linhas servirão como fonte de alimentação para 
+                                    todos os componentes que requerem 5V e terra.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 3</div>
+                                <img src="public/rfid-module-connected-to-arduino.jpg" alt="Passo 3" class="step-image">
+                                <h3>Instalação do Módulo RFID</h3>
+                                <p>
+                                    Conecte o módulo RFID RC522 ao Arduino via interface SPI. Faça as 
+                                    seguintes conexões: SDA → pino 10, SCK → pino 13, MOSI → pino 11, 
+                                    MISO → pino 12, RST → pino 9, VCC → 5V, GND → GND. Essas conexões 
+                                    permitem a comunicação serial entre o módulo e o Arduino.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 4</div>
+                                <img src="public/lcd-display-connected-to-arduino.jpg" alt="Passo 4" class="step-image">
+                                <h3>Conexão do Display LCD</h3>
+                                <p>
+                                    Conecte o display LCD 16x2 com interface I2C ao Arduino. A interface 
+                                    I2C requer apenas 4 fios: SDA → A4, SCL → A5, VCC → 5V, GND → GND. 
+                                    O display será usado para exibir mensagens ao usuário durante a 
+                                    operação do sistema de controle de acesso.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 5</div>
+                                <img src="public/keypad-matrix-connected-to-arduino.jpg" alt="Passo 5" class="step-image">
+                                <h3>Instalação do Teclado Matricial</h3>
+                                <p>
+                                    Conecte o teclado matricial 4x4 aos pinos digitais do Arduino. 
+                                    As 4 linhas conectam aos pinos 2, 3, 4, 5 e as 4 colunas aos pinos 
+                                    6, 7, 8, A0. O teclado será usado para entrada da senha numérica 
+                                    após a autenticação RFID.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 6</div>
+                                <img src="public/servo-motor-connected-to-arduino.jpg" alt="Passo 6" class="step-image">
+                                <h3>Conexão do Servo Motor</h3>
+                                <p>
+                                    Conecte o servo motor SG90 que simulará a fechadura. Fio marrom (GND) 
+                                    → GND, fio vermelho (VCC) → 5V, fio laranja (sinal) → pino PWM A1. 
+                                    O servo rotacionará 90° para "destrancar" quando o acesso for autorizado 
+                                    e voltará à posição inicial após alguns segundos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 7</div>
+                                <img src="public/leds-and-buzzer-connected-to-arduino.jpg" alt="Passo 7" class="step-image">
+                                <h3>Instalação dos LEDs e Buzzer</h3>
+                                <p>
+                                    Conecte o LED verde (acesso autorizado) ao pino A2 através de um 
+                                    resistor de 220Ω, e o LED vermelho (acesso negado) ao pino A3 também 
+                                    com resistor. Conecte o buzzer ao pino A4. O ânodo (perna longa) dos 
+                                    LEDs vai aos pinos digitais e o cátodo ao GND. O buzzer fornecerá 
+                                    feedback sonoro.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 8 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 8</div>
+                                <img src="public/uploading-code-to-arduino-in-ide.jpg" alt="Passo 8" class="step-image">
+                                <h3>Upload do Código</h3>
+                                <p>
+                                    Abra o Arduino IDE, instale as bibliotecas necessárias (MFRC522, 
+                                    Keypad, LiquidCrystal_I2C, Servo), conecte o Arduino ao computador 
+                                    via USB, selecione a placa "Arduino Uno" e a porta COM correta. 
+                                    Cole o código fornecido na seção de código e clique em "Upload". 
+                                    Aguarde a mensagem "Upload concluído".
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 9 -->
+                        <div class="carousel-slide">
+                            <div class="step-card">
+                                <div class="step-number">Passo 9</div>
+                                <img src="public/testing-arduino-access-control-system.jpg" alt="Passo 9" class="step-image">
+                                <h3>Teste do Sistema</h3>
+                                <p>
+                                    Com tudo conectado e o código carregado, teste o sistema. Aproxime 
+                                    um cartão RFID do leitor - o LCD deve mostrar o UID. Digite a senha 
+                                    no teclado. Se corretos, o LED verde acende, o servo gira e o buzzer 
+                                    emite som de confirmação. Caso contrário, o LED vermelho acende. 
+                                    Ajuste o código para cadastrar novos cartões e senhas conforme necessário.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Código -->
+    <section id="codigo" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Código do Projeto</h2>
+            
+            <div class="code-tabs">
+                <button class="code-tab active" data-tab="main">main.ino</button>
+                <button class="code-tab" data-tab="rfid">rfid_handler.h</button>
+                <button class="code-tab" data-tab="keypad">keypad_handler.h</button>
+            </div>
+
+            <div class="code-content">
+                <div class="code-panel active" data-panel="main">
+                    <pre><code>/*
+ * Sistema de Controle de Acesso com Arduino
+ * Autor: João Silva, Maria Santos, Pedro Costa
+ * Descrição: Sistema de autenticação dupla usando RFID e senha
+ */
+
+#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+#include &lt;Keypad.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;Servo.h&gt;
+
+// Definição dos pinos
+#define SS_PIN 10
+#define RST_PIN 9
+#define SERVO_PIN A1
+#define LED_GREEN A2
+#define LED_RED A3
+#define BUZZER A4
+
+// Inicialização dos objetos
+MFRC522 rfid(SS_PIN, RST_PIN);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Servo servoLock;
+
+// Configuração do teclado matricial
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {'1','2','3','A'},
+  {'4','5','6','B'},
+  {'7','8','9','C'},
+  {'*','0','#','D'}
+};
+byte rowPins[ROWS] = {2, 3, 4, 5};
+byte colPins[COLS] = {6, 7, 8, A0};
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+// Cartões e senhas autorizados
+String authorizedUIDs[] = {"A1 B2 C3 D4", "E5 F6 G7 H8"};
+String authorizedPINs[] = {"1234", "5678"};
+const int numAuthorized = 2;
+
+String inputPIN = "";
+bool rfidAuthenticated = false;
+int authenticatedUserIndex = -1;
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  rfid.PCD_Init();
+  lcd.init();
+  lcd.backlight();
+  
+  servoLock.attach(SERVO_PIN);
+  servoLock.write(0); // Posição trancado
+  
+  pinMode(LED_GREEN, OUTPUT);
+  pinMode(LED_RED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+  
+  lcd.setCursor(0, 0);
+  lcd.print("Sistema Pronto");
+  lcd.setCursor(0, 1);
+  lcd.print("Aproxime cartao");
+}
+
+void loop() {
+  // Verifica se há um novo cartão RFID
+  if (!rfidAuthenticated && rfid.PICC_IsNewCardPresent() && rfid.PICC_ReadCardSerial()) {
+    String uidString = getUID();
+    
+    // Verifica se o UID está autorizado
+    for (int i = 0; i < numAuthorized; i++) {
+      if (uidString == authorizedUIDs[i]) {
+        rfidAuthenticated = true;
+        authenticatedUserIndex = i;
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Cartao OK!");
+        lcd.setCursor(0, 1);
+        lcd.print("Digite a senha:");
+        tone(BUZZER, 2000, 100);
+        break;
+      }
+    }
+    
+    if (!rfidAuthenticated) {
+      accessDenied("Cartao invalido");
+    }
+    
+    rfid.PICC_HaltA();
+  }
+  
+  // Se RFID autenticado, aguarda entrada da senha
+  if (rfidAuthenticated) {
+    char key = keypad.getKey();
+    
+    if (key) {
+      tone(BUZZER, 2000, 50);
+      
+      if (key == '#') {
+        // Verifica a senha
+        if (inputPIN == authorizedPINs[authenticatedUserIndex]) {
+          accessGranted();
+        } else {
+          accessDenied("Senha incorreta");
+        }
+        inputPIN = "";
+        rfidAuthenticated = false;
+        authenticatedUserIndex = -1;
+      } else if (key == '*') {
+        // Limpa a entrada
+        inputPIN = "";
+        lcd.setCursor(0, 1);
+        lcd.print("                ");
+        lcd.setCursor(0, 1);
+        lcd.print("Digite a senha:");
+      } else {
+        // Adiciona dígito à senha
+        inputPIN += key;
+        lcd.setCursor(inputPIN.length() - 1, 1);
+        lcd.print("*");
+      }
+    }
+  }
+}
+
+String getUID() {
+  String content = "";
+  for (byte i = 0; i < rfid.uid.size; i++) {
+    content += String(rfid.uid.uidByte[i] < 0x10 ? " 0" : " ");
+    content += String(rfid.uid.uidByte[i], HEX);
+  }
+  content.toUpperCase();
+  return content.substring(1);
+}
+
+void accessGranted() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Acesso liberado!");
+  lcd.setCursor(0, 1);
+  lcd.print("Bem-vindo!");
+  
+  digitalWrite(LED_GREEN, HIGH);
+  tone(BUZZER, 2000, 200);
+  delay(200);
+  tone(BUZZER, 2500, 200);
+  
+  // Destrava (gira servo)
+  servoLock.write(90);
+  
+  delay(5000);
+  
+  // Tranca novamente
+  servoLock.write(0);
+  digitalWrite(LED_GREEN, LOW);
+  
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Sistema Pronto");
+  lcd.setCursor(0, 1);
+  lcd.print("Aproxime cartao");
+}
+
+void accessDenied(String message) {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Acesso negado!");
+  lcd.setCursor(0, 1);
+  lcd.print(message);
+  
+  digitalWrite(LED_RED, HIGH);
+  tone(BUZZER, 500, 1000);
+  
+  delay(3000);
+  
+  digitalWrite(LED_RED, LOW);
+  
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Sistema Pronto");
+  lcd.setCursor(0, 1);
+  lcd.print("Aproxime cartao");
+}</code></pre>
+                </div>
+
+                <div class="code-panel" data-panel="rfid">
+                    <pre><code>/*
+ * rfid_handler.h
+ * Funções auxiliares para gerenciamento do RFID
+ */
+
+#ifndef RFID_HANDLER_H
+#define RFID_HANDLER_H
+
+#include &lt;MFRC522.h&gt;
+
+class RFIDHandler {
+  private:
+    MFRC522* rfid;
+    
+  public:
+    RFIDHandler(MFRC522* rfidInstance) {
+      rfid = rfidInstance;
+    }
+    
+    String readUID() {
+      String content = "";
+      for (byte i = 0; i < rfid-&gt;uid.size; i++) {
+        content += String(rfid-&gt;uid.uidByte[i] < 0x10 ? " 0" : " ");
+        content += String(rfid-&gt;uid.uidByte[i], HEX);
+      }
+      content.toUpperCase();
+      return content.substring(1);
+    }
+    
+    bool isCardPresent() {
+      return rfid-&gt;PICC_IsNewCardPresent() && rfid-&gt;PICC_ReadCardSerial();
+    }
+    
+    void halt() {
+      rfid-&gt;PICC_HaltA();
+    }
+};
+
+#endif</code></pre>
+                </div>
+
+                <div class="code-panel" data-panel="keypad">
+                    <pre><code>/*
+ * keypad_handler.h
+ * Funções auxiliares para gerenciamento do teclado
+ */
+
+#ifndef KEYPAD_HANDLER_H
+#define KEYPAD_HANDLER_H
+
+#include &lt;Keypad.h&gt;
+
+class KeypadHandler {
+  private:
+    Keypad* keypad;
+    String currentInput;
+    int maxLength;
+    
+  public:
+    KeypadHandler(Keypad* keypadInstance, int max = 8) {
+      keypad = keypadInstance;
+      maxLength = max;
+      currentInput = "";
+    }
+    
+    char getKey() {
+      return keypad-&gt;getKey();
+    }
+    
+    bool addDigit(char key) {
+      if (currentInput.length() < maxLength && isdigit(key)) {
+        currentInput += key;
+        return true;
+      }
+      return false;
+    }
+    
+    void clear() {
+      currentInput = "";
+    }
+    
+    String getInput() {
+      return currentInput;
+    }
+    
+    int getLength() {
+      return currentInput.length();
+    }
+    
+    bool isComplete() {
+      return currentInput.length() == maxLength;
+    }
+};
+
+#endif</code></pre>
+                </div>
+            </div>
+
+            <div class="code-explanation">
+                <h3>Explicação do Código</h3>
+                <div class="explanation-grid">
+                    <div class="explanation-item">
+                        <h4>Inicialização</h4>
+                        <p>
+                            O código começa importando as bibliotecas necessárias e definindo os pinos de conexão. 
+                            Na função setup(), todos os componentes são inicializados: RFID, LCD, servo, LEDs e buzzer. 
+                            O sistema entra em estado de espera, aguardando a aproximação de um cartão RFID.
+                        </p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4>Autenticação RFID</h4>
+                        <p>
+                            Quando um cartão é aproximado, o sistema lê o UID (identificador único) e compara com 
+                            a lista de UIDs autorizados. Se o cartão for válido, o sistema solicita a entrada da 
+                            senha através do display LCD e aguarda entrada no teclado matricial.
+                        </p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4>Verificação de Senha</h4>
+                        <p>
+                            O usuário digita a senha no teclado, e cada dígito é exibido como asterisco no LCD. 
+                            Ao pressionar '#', o sistema compara a senha digitada com a senha cadastrada para 
+                            aquele UID. O usuário pode pressionar '*' para limpar a entrada e recomeçar.
+                        </p>
+                    </div>
+                    <div class="explanation-item">
+                        <h4>Controle de Acesso</h4>
+                        <p>
+                            Se ambas autenticações (RFID e senha) forem válidas, o LED verde acende, o buzzer 
+                            emite sons de confirmação e o servo motor gira 90° para simular o destravamento da 
+                            fechadura. Após 5 segundos, o sistema retorna ao estado inicial. Caso contrário, 
+                            o LED vermelho acende e o acesso é negado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-links">
+                <a href="https://github.com/seuusuario/projeto-sistemas-digitais" target="_blank" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    Ver Repositório Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section">
+        <div class="container">
+            <h2 class="section-title">Download do Projeto</h2>
+            <div class="download-card">
+                <div class="download-icon">📦</div>
+                <h3>Pacote Completo do Projeto</h3>
+                <p>
+                    Baixe o arquivo ZIP contendo todos os códigos-fonte, esquemas eletrônicos, 
+                    diagramas de ligação, lista de materiais e documentação completa do projeto. 
+                    O pacote inclui o código Arduino principal, bibliotecas auxiliares, diagramas 
+                    Fritzing e um guia de montagem em PDF.
+                </p>
+                <button class="btn btn-primary btn-large" id="downloadBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Baixar Projeto Completo (.zip)
+                </button>
+                <p class="download-info">Arquivo: projeto-sistemas-digitais.zip (2.5 MB)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeo -->
+    <section id="video" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Vídeo Tutorial</h2>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- Substitua VIDEO_ID_AQUI pelo ID real do vídeo no YouTube -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/VIDEO_ID_AQUI" 
+                        title="Tutorial do Projeto de Controle de Acesso"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-description">
+                    Assista ao vídeo completo onde demonstramos o funcionamento do sistema de controle 
+                    de acesso, explicamos cada etapa da montagem e mostramos testes práticos com 
+                    diferentes cenários de autenticação.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lições Aprendidas -->
+    <section id="licoes" class="section">
+        <div class="container">
+            <h2 class="section-title">Problemas Enfrentados e Lições Aprendidas</h2>
+            
+            <div class="lessons-grid">
+                <div class="lesson-section">
+                    <h3 class="lesson-title">⚠️ Problemas Enfrentados</h3>
+                    
+                    <div class="problem-card">
+                        <h4>1. Interferência na Leitura RFID</h4>
+                        <p class="problem-description">
+                            <strong>O que deu errado:</strong> O módulo RFID apresentava leituras 
+                            inconsistentes, às vezes não detectando o cartão ou lendo UIDs incorretos.
+                        </p>
+                        <p class="solution">
+                            <strong>Como foi resolvido:</strong> Descobrimos que cabos muito longos 
+                            e próximos a outros componentes causavam interferência eletromagnética. 
+                            Reduzimos o comprimento dos jumpers, mantivemos distância do servo motor 
+                            e adicionamos um capacitor de 100µF entre VCC e GND do módulo RFID para 
+                            estabilização.
+                        </p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>2. Display LCD Não Inicializava</h4>
+                        <p class="problem-description">
+                            <strong>O que deu errado:</strong> O display LCD com interface I2C não 
+                            mostrava nenhum caractere na inicialização, apenas blocos escuros.
+                        </p>
+                        <p class="solution">
+                            <strong>Como foi resolvido:</strong> O problema estava no endereço I2C. 
+                            Utilizamos um scanner I2C para descobrir o endereço correto (0x27 ao 
+                            invés do padrão 0x3F). Também ajustamos o contraste do LCD usando o 
+                            potenciômetro na parte traseira do módulo I2C.
+                        </p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>3. Servo Motor com Movimentos Irregulares</h4>
+                        <p class="problem-description">
+                            <strong>O que deu errado:</strong> O servo apresentava tremores e não 
+                            mantinha a posição, especialmente quando outros componentes eram ativados.
+                        </p>
+                        <p class="solution">
+                            <strong>Como foi resolvido:</strong> O problema era insuficiência de 
+                            corrente. O Arduino não conseguia fornecer corrente suficiente para 
+                            todos os componentes simultaneamente. Utilizamos uma fonte externa de 5V 
+                            para alimentar o servo separadamente, mantendo apenas o sinal conectado 
+                            ao Arduino.
+                        </p>
+                    </div>
+
+                    <div class="problem-card">
+                        <h4>4. Conflito de Pinos com o Teclado</h4>
+                        <p class="problem-description">
+                            <strong>O que deu errado:</strong> Alguns pinos digitais não respondiam 
+                            corretamente ao teclado matricial, resultando em teclas não funcionais.
+                        </p>
+                        <p class="solution">
+                            <strong>Como foi resolvido:</strong> Os pinos 0 e 1 são reservados para 
+                            comunicação serial e não devem ser usados para outros componentes durante 
+                            o upload de código. Reorganizamos as conexões do teclado para usar apenas 
+                            pinos de 2 a 8 e A0, evitando os pinos reservados.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lesson-section">
+                    <h3 class="lesson-title">💡 Lições Aprendidas</h3>
+                    
+                    <div class="learning-card">
+                        <div class="learning-number">1</div>
+                        <h4>Planejamento e Documentação</h4>
+                        <p>
+                            Criar diagramas e esquemas detalhados antes de começar a montagem economizou 
+                            muito tempo. Documentar cada conexão e testar componentes individualmente 
+                            antes da integração facilitou enormemente a identificação de problemas.
+                        </p>
+                    </div>
+
+                    <div class="learning-card">
+                        <div class="learning-number">2</div>
+                        <h4>Gerenciamento de Energia</h4>
+                        <p>
+                            Aprendemos que microcontroladores têm limitações de corrente e que componentes 
+                            como servos e múltiplos LEDs precisam de fontes de alimentação adequadas. 
+                            Sempre calcular o consumo total de corrente é essencial para evitar 
+                            comportamentos imprevisíveis.
+                        </p>
+                    </div>
+
+                    <div class="learning-card">
+                        <div class="learning-number">3</div>
+                        <h4>Importância do Debug Serial</h4>
+                        <p>
+                            Usar Serial.print() para debug foi fundamental para entender o fluxo do 
+                            programa e identificar onde ocorriam falhas. Monitorar variáveis em tempo 
+                            real ajudou a resolver problemas de lógica rapidamente.
+                        </p>
+                    </div>
+
+                    <div class="learning-card">
+                        <div class="learning-number">4</div>
+                        <h4>Modularização do Código</h4>
+                        <p>
+                            Dividir o código em funções específicas para cada componente (RFID, teclado, 
+                            display) tornou o código mais organizado e fácil de debugar. A reutilização 
+                            de código através de funções economizou tempo e reduziu erros.
+                        </p>
+                    </div>
+
+                    <div class="learning-card">
+                        <div class="learning-number">5</div>
+                        <h4>Trabalho em Equipe</h4>
+                        <p>
+                            Distribuir tarefas de acordo com as habilidades de cada membro (programação, 
+                            montagem, documentação) acelerou o desenvolvimento. Reuniões regulares para 
+                            sincronização foram essenciais para manter todos alinhados.
+                        </p>
+                    </div>
+
+                    <div class="learning-card">
+                        <div class="learning-number">6</div>
+                        <h4>Experiência Prática vs. Teoria</h4>
+                        <p>
+                            Este projeto demonstrou que a teoria aprendida em sala de aula ganha um 
+                            novo significado quando aplicada na prática. Entender como sistemas digitais 
+                            interagem no mundo real, lidar com limitações físicas e resolver problemas 
+                            inesperados foram experiências valiosas que não podem ser obtidas apenas 
+                            através de livros e simuladores.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre o Projeto</h4>
+                    <p>
+                        Projeto desenvolvido para as disciplinas de Sistemas Digitais e 
+                        Introdução à Computação.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#descricao">Descrição</a></li>
+                        <li><a href="#autores">Autores</a></li>
+                        <li><a href="#codigo">Código</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>Email: projeto@exemplo.com</p>
+                    <p>Universidade Federal XYZ</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Projeto de Sistemas Digitais. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
